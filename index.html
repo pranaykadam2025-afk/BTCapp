@@ -1,0 +1,145 @@
+<html>
+<head>
+<title>BTC CC APP </title> 
+<style>
+*{
+    font-size: 28px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Page background – light greenish grey */
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #ecfdf5;
+}
+
+/* Heading – dark green */
+h1{
+    margin: 30px 0;
+    color: black;
+}
+
+/* Form container */
+.fc{
+    background-color: #ffffff;
+    width: 60%;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid black;
+}
+
+/* Currency labels */
+label{
+    margin: 12px 18px;
+    display: inline-block;
+    color: black;
+}
+
+/* Radio */
+input[type=radio]{
+    margin-right: 6px;
+}
+
+/* Button – professional green */
+input[type=submit]{
+    margin-top: 22px;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 6px;
+    background-color: #bbdded;
+    color: black;
+    cursor: pointer;
+}
+
+input[type=submit]:hover{
+    background-color:#bbdded;
+}
+
+/* Result */
+#msg{
+    margin-top: 25px;
+    font-weight: bold;
+    color: black;
+}
+</style>
+</head> 
+<body> 
+<br/> 
+<h1>Live BTC App🪙 <h1>
+<br/>
+<div class="fc">
+<form onsubmit="show()">
+
+    <label>
+        <input type="radio" name="currency" id="usd" checked>
+        USD
+    </label>
+
+    <label>
+        <input type="radio" name="currency" id="gbp">
+        GBP
+    </label>
+
+    <label>
+        <input type="radio" name="currency" id="eur">
+        EUR
+    </label>
+
+    <label>
+        <input type="radio" name="currency" id="inr">
+        INR
+    </label>
+
+    <br><br>
+    <input type="submit" value="Check Price">
+</form> 
+</div> 
+<br>
+<h2 id="msg"></h2> 
+<br/> 
+<script> 
+function show() { 
+    event.preventDefault(); 
+
+    let usd = document.getElementById("usd");
+    let gbp = document.getElementById("gbp"); 
+    let eur = document.getElementById("eur"); 
+    let inr = document.getElementById("inr");  
+    let msg = document.getElementById("msg"); 
+
+    let curr = "usd";
+    if (gbp.checked) curr = "gbp";
+    else if (eur.checked) curr = "eur";
+    else if (inr.checked) curr = "inr";
+
+    let symbols = {
+        usd: "$",
+        gbp: "£",
+        eur: "€",
+        inr: "₹"
+    };
+
+    let symbol = symbols[curr] || curr.toUpperCase();
+
+    let url =
+      "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=" + curr;
+
+    fetch(url)
+        .then(res => res.json())
+        .then(data => { 
+            msg.innerHTML =
+                "BTC Price: " +
+                symbol +
+                data.bitcoin[curr].toLocaleString();
+        }) 
+        .catch(err => {
+            msg.innerHTML = "Issue: " + err; 
+        }); 
+} 
+</script>
+</body> 
+</html>
